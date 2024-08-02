@@ -1,0 +1,74 @@
+Below are some of the Paltalk protocol commands, contribute by documenting each one and what is required.
+
+
+## LOGIN_NOT_COMPLETE: -160
+
+## CLIENT_HELLO: -100
+
+## HELLO: -117
+
+## GET_UIN: -1131
+
+## UIN_RESPONSE: 0x046B
+
+## LYMERICK: -1130
+
+## REDIRECT: -1143
+
+## SERVER_KEY: 0x0474
+
+## LOGIN: -1148
+
+## USER_DATA: 0x019A
+
+## BUDDY_LIST: 0x0043
+
+## LOOKAHEAD: 0x0064
+
+## STATUS_CHANGE: 0x0190
+
+## WM_MESSAGE: 0x02B2
+
+## ANNOUNCEMENT: -39
+
+## IM_IN: 0x0014
+
+## ROOM_JOIN: -310
+
+## VERSIONS: -2102
+
+## LOGIN_UNKNOWN: 0x04A6
+
+## BLOCKED_BUDDIES: 0x01FE
+
+## ROOM_CATEGORIES: 0x019D
+
+## ROOMS: 0x019E
+
+## IM_OUT: -20
+
+## ROOM_JOINED: 0x0136
+
+## AWAY_MODE: -600
+
+## ONLINE_MODE: -610
+
+## ROOM_MESSAGE_OUT: -350
+
+## SEARCH_RESPONSE: 0x0045
+
+## USER_SEARCH: -69
+
+## ADD_PAL: -67
+
+## REFRESH_CATEGORIES: -330
+
+## ALERT_ADMIN: -305
+
+## EMAIL_INVITE: -200
+
+## BLOCK_BUDDY: -500
+
+## INVITE_OUT: -360
+
+## INVITE_IN: 0x0168
