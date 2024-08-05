@@ -1,109 +1,109 @@
 Below are some of the Paltalk protocol commands, contribute by documenting each one and their required payload.
 
 ## LOGIN_NOT_COMPLETE
-Packet ID `-160`
+Packet: `-160`
 
 ## CLIENT_HELLO
-Packet ID `-100`
+Packet: `-100`
 
 ## HELLO
-Packet ID `-117`
+Packet: `-117`
 
 ## GET_UIN
-Packet ID `-1131`
+Packet: `-1131`
 
 ## UIN_RESPONSE
-Packet ID `0x046B`
+Packet: `0x046B`
 
 ## LYMERICK
-Packet ID `-1130`
+Packet: `-1130`
 
 ## REDIRECT
-Packet ID `-1143`
+Packet: `-1143`
 
 ## SERVER_KEY
-Packet ID `0x0474`
+Packet: `0x0474`
 
 ## LOGIN
-Packet ID `-1148`
+Packet: `-1148`
 
 ## USER_DATA
-Packet ID `0x019A`
+Packet: `0x019A`
 
 ## BUDDY_LIST
-Packet ID `0x0043`
+Packet: `0x0043`
 
 ## LOOKAHEAD
-Packet ID `0x0064`
+Packet: `0x0064`
 
 ## STATUS_CHANGE
-Packet ID `0x0190`
+Packet: `0x0190`
 
 ## WM_MESSAGE
-Packet ID `0x02B2`
+Packet: `0x02B2`
 
 ## ANNOUNCEMENT
-Packet ID `-39`
+Packet: `-39`
 
 ## IM_IN
-Packet ID `0x0014`
+Packet: `0x0014`
 
 ## ROOM_JOIN
-Packet ID `-310`
+Packet: `-310`
 
 ## VERSIONS
-Packet ID `-2102`
+Packet: `-2102`
 
 ## LOGIN_UNKNOWN
-Packet ID `0x04A6`
+Packet: `0x04A6`
 
 ## BLOCKED_BUDDIES
-Packet ID `0x01FE`
+Packet: `0x01FE`
 
 ## ROOM_CATEGORIES
-Packet ID `0x019D`
+Packet: `0x019D`
 
 ## ROOMS
-Packet ID `0x019E`
+Packet: `0x019E`
 
 ## IM_OUT
-Packet ID `-20`
+Packet: `-20`
 
 ## ROOM_JOINED
-Packet ID `0x0136`
+Packet: `0x0136`
 
 ## AWAY_MODE
-Packet ID `-600`
+Packet: `-600`
 
 ## ONLINE_MODE
-Packet ID `-610`
+Packet: `-610`
 
 ## ROOM_MESSAGE_OUT
-Packet ID `-350`
+Packet: `-350`
 
 ## SEARCH_RESPONSE
-Packet ID `0x0045`
+Packet: `0x0045`
 
 ## USER_SEARCH
-Packet ID `-69`
+Packet: `-69`
 
 ## ADD_PAL
-Packet ID `-67`
+Packet: `-67`
 
 ## REFRESH_CATEGORIES
-Packet ID `-330`
+Packet: `-330`
 
 ## ALERT_ADMIN
-Packet ID `-305`
+Packet: `-305`
 
 ## EMAIL_INVITE
-Packet ID `-200`
+Packet: `-200`
 
 ## BLOCK_BUDDY
-Packet ID `-500`
+Packet: `-500`
 
 ## INVITE_OUT
-Packet ID `-360`
+Packet: `-360`
 
 ## INVITE_IN
-Packet ID `0x0168`
+Packet: `0x0168`
