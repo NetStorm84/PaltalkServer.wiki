@@ -3,6 +3,14 @@ Below are some of the Paltalk protocol commands, contribute by documenting each 
 ## LOGIN_NOT_COMPLETE
 Packet: `-160`
 
+## ROOM_MEDIA_SERVER
+* Packet: `0x013B`
+* Description: This is the packet sent by the server, giving details of the server used for audio.
+* Packet Data:
+  * Room ID (4 bytes)
+  * Media Server IP address (4 bytes)
+  * Media Server Port (2 bytes)
+
 ## CLIENT_HELLO
 Packet: `-100`
 
