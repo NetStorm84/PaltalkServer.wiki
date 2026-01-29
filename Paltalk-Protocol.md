@@ -3177,7 +3177,16 @@ The comma-separated string contains (each field encrypted with GINGER_KEY):
 - Detailed OS fingerprint
 - CPU/system information
 
-This level of fingerprinting was used for license enforcement, multi-account detection, and user tracking. Such data collection would be considered privacy-invasive by modern standards
+**Primary Purpose: Ban Enforcement**
+
+This fingerprinting system was primarily used to enforce user bans. When a user was banned from Paltalk, simply creating a new account wouldn't work - the server would match the incoming hardware fingerprint (MAC address, volume serial numbers, Windows Product ID) against a database of banned fingerprints.
+
+This made bans "hardware bans" rather than just account bans, as the unique combination of identifiers would persist across:
+- New account registrations
+- Windows reinstalls (volume serials stay the same)
+- IP address changes
+
+The only ways to evade such bans were to change hardware (new hard drive, new network card) or spoof these identifiers at the API level. This was a common anti-abuse technique for chat platforms of that era, though it would be considered privacy-invasive by modern standards
 
 ---
 
