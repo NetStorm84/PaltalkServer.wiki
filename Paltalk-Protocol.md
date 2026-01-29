@@ -2956,6 +2956,307 @@ def decrypt_password(encrypted: str) -> str:
 
 ---
 
+## Outbound Opcodes (Client → Server)
+
+The following opcodes are sent **from the client to the server**. These were identified by searching for packet send functions that set the opcode in the header.
+
+### Authentication & Session (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| -2102 | 0xF7CA | **Login session data** - sends user info after successful login |
+| 64388 | 0xFB84 | **Login response** - sends encrypted password after challenge |
+| 64376 | 0xFB78 | **Session keepalive/ping** |
+| 64386 | 0xFB82 | **Session status update** |
+| 64436 | 0xFBB4 | **Disconnect/Logout** - sends before closing socket |
+| 65026 | 0xFE02 | **Ping/heartbeat** - empty payload |
+
+### User Profile & Search (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 65471 | 0xFFBF | **Update user info** - modifies profile data |
+| 65470 | 0xFFBE | **Search user request** |
+| 65469 | 0xFFBD | **Buddy list request** |
+| 65467 | 0xFFBB | **User lookup request** |
+
+### Instant Messaging (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 65156 | 0xFE84 | **Send instant message** |
+| 65154 | 0xFE82 | **Send IM acknowledgment** |
+| 65146 | 0xFE7A | **IM typing indicator** |
+| 65139 | 0xFE73 | **IM window opened/focus** |
+| 65138 | 0xFE72 | **IM window closed** |
+| 65137 | 0xFE71 | **IM status update** |
+| 65126 | 0xFE66 | **IM delivery confirmation** |
+
+### Voice Groups / Chat Rooms (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 64405 | 0xFB95 | **Join voice group request** |
+| 64374 | 0xFB76 | **Leave voice group** |
+| 64373 | 0xFB75 | **Voice group status update** |
+| 64366 | 0xFB6E | **Voice group authentication** - sends encrypted credentials |
+| 64636 | 0xFC7C | **Voice group action** - single user ID parameter |
+| 64625 | 0xFC71 | **Voice group action** - two user ID parameters |
+| 64616 | 0xFC68 | **Voice group text message** |
+| 64615 | 0xFC67 | **Voice group text message (alt)** |
+| 64614 | 0xFC66 | **Voice group invite user** |
+| 64596 | 0xFC54 | **Voice group admin action** |
+| 59526 | 0xE886 | **Voice group join confirmed** - triggers UI update |
+| 59524 | 0xE884 | **Voice group user action** |
+| 59516 | 0xE87C | **Voice group status change** |
+| 59506 | 0xE872 | **Voice group leave confirmed** |
+| 59386 | 0xE7FA | **Voice group data request** |
+
+### Group/Room Lists (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 65088 | 0xFE40 | **Request group list** |
+| 65093 | 0xFE45 | **Request group details** |
+| 65084 | 0xFE3C | **Request category list** |
+| 65036 | 0xFE0C | **Group list filter/search** |
+| 65016 | 0xFDF8 | **Category selection** |
+
+### File Transfer & P2P (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 64856 | 0xFD58 | **File transfer request** |
+| 64936 | 0xFDA8 | **P2P connection request** |
+| 64926 | 0xFD9E | **P2P connection response** |
+| 65155 | 0xFE83 | **P2P connection info** - sends IP/port |
+| 63336 | 0xF768 | **P2P data transfer** |
+| 63411 | 0xF7B3 | **P2P acknowledgment** |
+
+### Buddy List Management (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 65468 | 0xFFBC | **Add buddy request** |
+| 65465 | 0xFFB9 | **Remove buddy request** |
+| 65436 | 0xFF9C | **Block user request** |
+| 65369 | 0xFF59 | **Buddy list sync** |
+| 65376 | 0xFF60 | **Buddy status request** |
+| 64835 | 0xFD43 | **Buddy action** |
+
+### Settings & Preferences (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 65516 | 0xFFEC | **Save settings** |
+| 65510 | 0xFFE6 | **Load settings request** |
+| 65511 | 0xFFE7 | **Settings acknowledgment** |
+| 65231 | 0xFECF | **Preference update** |
+| 65225 | 0xFEC9 | **Notification settings** |
+| 65220 | 0xFEC4 | **Privacy settings** |
+| 65216 | 0xFEC0 | **Account settings** |
+| 65206 | 0xFEB6 | **Display settings** |
+| 65186 | 0xFEA2 | **Audio settings** |
+| 65185 | 0xFEA1 | **Video settings** |
+| 65176 | 0xFE98 | **Connection settings** |
+
+### System / Administrative Response (Outbound)
+
+| Opcode | Hex | Description |
+|--------|-----|-------------|
+| 64286 | 0xFB1E | **System info response** - reply to opcode 2122 |
+| 64126 | 0xFA7E | **User registration data** - sends profile for PC-to-Phone (state, country, street, zip) |
+| 62536 | 0xF448 | **Usage statistics** - sends 4 uint32 session counters (16 bytes) |
+| 65336 | 0xFF38 | **Future user request** - invite non-member (`email=%s\norigin=%d`) |
+| 64816 | 0xFD30 | **User state action** - sends user ID (4 bytes) for state change |
+| 64826 | 0xFD3A | **Video port report** - sends user ID + web port (6 bytes) for P2P/video setup |
+
+---
+
+### Outbound Opcode 0xFB84 - Login Response
+
+**Purpose**: Responds to authentication challenge (opcode 0x474) with encrypted password.
+
+**Flow**:
+1. Receive challenge from server (opcode 0x474)
+2. Extract first 3 bytes as ASCII, convert to integer
+3. Subtract 509 (0x1FD) to get SERVER_KEY
+4. Encrypt password using GINGER_KEY algorithm
+5. Send encrypted password with opcode 0xFB84
+
+**Payload**: Encrypted password string (4 characters per original character)
+
+---
+
+### Outbound Opcode 0xFBB4 - Disconnect
+
+**Purpose**: Graceful disconnect from server.
+
+**Payload**: None (empty)
+
+**Behavior**:
+1. Sends packet with opcode 0xFBB4 and zero payload
+2. Calls `shutdown()` on socket
+3. Calls `closesocket()` to close connection
+
+---
+
+### Outbound Opcode 0xFB95 - Join Voice Group
+
+**Purpose**: Request to join a voice chat room.
+
+**Payload structure**:
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0 | 4 | uint32 (big-endian) | Join type (1 = normal) |
+| 4 | N | string | Group name/ID |
+
+---
+
+### Outbound Opcode 0xFFBF - Update User Info
+
+**Purpose**: Update user profile information on server.
+
+**Payload**: String containing profile data to update.
+
+**Error message**: "Alter User Info Problem..." (on failure)
+
+---
+
+### Outbound Opcode 0xF7CA (-2102) - Login Session Data / System Fingerprint
+
+**Purpose**: Sends extensive system fingerprint and user session data to server after successful login. This opcode transmits detailed hardware and software identification information.
+
+**Triggered by**: Successful authentication (after receiving opcode 0x4A6 / 1190)
+
+**Payload structure**:
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0 | 4 | uint32 (big-endian) | User ID (from registry `HKCU\Software\Microsoft\NSPlugins`) |
+| 4 | 2 | uint16 (big-endian) | Buddy count (entries in `HKCU\Software\PalTalk`) |
+| 6 | N×4 | uint32[] (big-endian) | Array of buddy user IDs |
+| 6+N×4 | 4 | uint32 (big-endian) | Client's IP address (from sockaddr) |
+| +4 | 2 | uint16 (big-endian) | Client's port |
+| +6 | M | string | **System fingerprint string** (see below) |
+
+**System Fingerprint String Format**:
+```
+%d,%s,%s,%s,%s,%s,%d,%d
+```
+
+The comma-separated string contains (each field encrypted with GINGER_KEY):
+1. **Random seed** - Random number used as encryption key offset
+2. **System volume serial** - From `GetVolumeInformationA()` (format: `%08X`)
+3. **Boot volume serial** - Boot drive serial number (format: `%08X`)
+4. **Processor info** - From `GetSystemInfo()` processor type (format: `%X`)
+5. **MAC address** - Primary network adapter hardware address
+6. **Windows Product ID** - From registry `ProductId` value (Windows serial key)
+7. **OS version** - Format: `major.minor.build.platform.processor` (e.g., `5.1.2600.2.X`)
+8. **Additional counters** - Session/usage counters
+
+**Data Collection APIs Used**:
+- `GetVersionExA()` - Windows version (major, minor, build, platform ID)
+- `GetVolumeInformationA()` - Disk volume serial numbers
+- `GetSystemInfo()` - CPU architecture and processor count
+- `RegQueryValueExA("ProductId")` - Windows product key from registry
+- Network adapter enumeration for MAC address
+
+**Encryption**: All sensitive fingerprint fields are encrypted using `sub_41633F` (GINGER_KEY encryption) before transmission. A random seed is generated and included to vary the encryption offset.
+
+**Registry Paths Accessed**:
+- `HKCU\Software\Microsoft\NSPlugins` - Paltalk user ID storage
+- `HKCU\Software\PalTalk\*` - Buddy list enumeration
+- `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion` - ProductId (Windows key)
+
+**Error message**: "Trouble generalInfo: header"
+
+**Security/Privacy Note**: This opcode collected extensive machine identification data including:
+- Windows product/license key
+- Hard drive serial numbers (unique hardware identifiers)
+- MAC address (unique network identifier)
+- Detailed OS fingerprint
+- CPU/system information
+
+This level of fingerprinting was used for license enforcement, multi-account detection, and user tracking. Such data collection would be considered privacy-invasive by modern standards
+
+---
+
+### Outbound Opcode 0xFA7E (64126) - User Registration Data
+
+**Purpose**: Sends user profile/registration data for PC-to-Phone feature.
+
+**Payload format** (newline-separated key=value string):
+```
+state=%s
+country=%s
+street=%s
+zip=%s
+...
+```
+
+**Error message**: "Trouble generalInfo: header"
+
+---
+
+### Outbound Opcode 0xF448 (62536) - Usage Statistics
+
+**Purpose**: Sends session usage counters to server (likely for analytics/billing).
+
+**Payload structure** (16 bytes):
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0 | 4 | uint32 (big-endian) | Type flag (always 1) |
+| 4 | 4 | uint32 (big-endian) | Counter 1 (from global var) |
+| 8 | 4 | uint32 (big-endian) | Counter 2 (from global var) |
+| 12 | 4 | uint32 (big-endian) | Counter 3 (from global var) |
+
+**Behavior**: After sending, all counter globals are reset to 0.
+
+---
+
+### Outbound Opcode 0xFF38 (65336) - Future User Request
+
+**Purpose**: Invite a non-Paltalk user via email ("future user").
+
+**Payload format** (string):
+```
+email=%s
+origin=%d
+```
+
+Where:
+- `email` = email address of person to invite
+- `origin` = numeric code indicating invitation source/context
+
+**Error message**: "Trouble sending future user request"
+
+---
+
+### Outbound Opcode 0xFD30 (64816) - User State Action
+
+**Purpose**: Report a user state change or action to server.
+
+**Payload structure** (4 bytes):
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0 | 4 | uint32 (big-endian) | User ID |
+
+---
+
+### Outbound Opcode 0xFD3A (64826) - Video Port Report
+
+**Purpose**: Report local video/web port for P2P connection setup.
+
+**Payload structure** (6 bytes):
+| Offset | Size | Type | Description |
+|--------|------|------|-------------|
+| 0 | 4 | uint32 (big-endian) | User ID |
+| 4 | 2 | uint16 (big-endian) | Web port (from CPalvideo::GetWebPort) |
+
+**Usage**: Called during video call setup to inform server of client's listening port.
+
+---
+
 ## About This Documentation
 
 This protocol documentation was created through reverse engineering of Paltalk version 5.x (circa 2002) for educational and historical preservation purposes. The information presented here describes how early 2000s chat applications implemented voice, video, and text communication over the internet.
