@@ -3165,7 +3165,7 @@ The comma-separated string contains (each field encrypted with GINGER_KEY):
 
 **Registry Paths Accessed**:
 - `HKCU\Software\Microsoft\NSPlugins` - Paltalk user ID storage
-- `HKCU\Software\PalTalk\*` - Buddy list enumeration
+- `HKCU\Software\PalTalk\*` - Saved login accounts (usernames from the login dropdown)
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion` - ProductId (Windows key)
 
 **Error message**: "Trouble generalInfo: header"
